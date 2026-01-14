@@ -1,0 +1,203 @@
+:root {
+  --spacing: 10vh;
+  --stack-gap: 8px;
+  --label-height: 24px;
+  --label-top: clamp(60px, 5vh, 160px);
+  --text-color: #111;
+  --text-past: #807793;
+  --grey: #999;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-em: "Times New Roman", serif;
+  --image-width: 640px;
+  --image-height: 400px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background: #ffffff;
+  color: var(--text-color);
+}
+
+/* Links look like regular text */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--spacing) * 4) var(--spacing) calc(var(--spacing) * 4);
+}
+.hero-title {
+  font-size: 32px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 400;
+  white-space: nowrap;
+  line-height: 1; /* make both spans share the same baseline box */
+}
+
+.hero h1 {
+  font-size: 32px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 400;
+  white-space: nowrap;  
+}
+
+/* Wrapper: fixed window showing one word */
+.morph-wrapper {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  height: 1em;          /* one text line high */
+  text-align: right;
+}
+
+/* Track: stacked words vertically */
+.morph-track {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  transform: translateY(0);
+  transition: transform 0.5s ease-in-out; /* slide speed */
+}
+
+/* Each word */
+.morph-item {
+  line-height: 1em;
+  white-space: nowrap;
+}
+
+/* Byline text */
+.byline {
+  font-weight: 400;
+}
+
+.site-footer {
+  padding: 24px var(--spacing) 32px;
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* Projects container now uses #projects */
+#projects {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing);
+}
+
+/* Each project occupies a full frame + extra separation */
+.project {
+  min-height: 150vh;          /* full viewport height */
+  padding: var(--spacing) 0;  /* vertical breathing room inside the frame */
+  margin-bottom: 160px;       /* extra space between sections */
+}
+
+.project:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  min-height: 80vh; /* optional: let last section shrink to content */
+}
+
+/* Inner layout: label left, image right */
+.project-inner {
+  width: 100%;
+  display: flex;
+  gap: var(--spacing);
+  align-items: center;
+}
+
+/* Label column (left) */
+.label {
+  flex: 0 0 30%;
+  min-height: var(--label-height);
+}
+
+.label .name {
+  display: inline-block;
+  font-size: 16px;
+  line-height: var(--label-height);
+  transition: color 0.2s, font-family 0.2s;
+}
+
+/* Slightly lighter style for labels of previous sections */
+.label.past .name {
+  color: var(--text-past);
+}
+
+/* Thumbnail (right), fixed-size image centered */
+.thumbnail {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: var(--image-height);
+}
+
+.thumbnail img {
+  width: var(--image-width);
+  height: var(--image-height);
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile: stacked layout */
+@media (max-width: 767px) {
+  .project {
+    min-height: auto;
+    margin-bottom: var(--spacing);
+  }
+
+  .project-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .label {
+    order: 2;
+    margin-top: var(--spacing);
+    flex: 1 0 auto;
+  }
+
+  .thumbnail {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .thumbnail img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  #projects {
+    position: relative;
+  }
+
+  .label {
+    position: relative;
+  }
+
+  .label .name {
+    position: relative;
+  }
+}
