@@ -38,7 +38,7 @@ function initMorphTicker() {
       // Normal step down to next word
       $track.css('transform', 'translateY(' + (-itemHeight * index) + 'px)');
     }
-  }, 1800); // total time per word (including slide) – tweak this for speed
+  }, 1700); // total time per word (including slide) – tweak this for speed
 }
 
 function updateLabelPositions() {
